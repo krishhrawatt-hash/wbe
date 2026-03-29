@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapReduce Selection | Premium Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --apple-blue: #0071e3;
+            --apple-blue-light: #40a0ff;
+            --bg-cream: #f8fafc;
+            --bg-peach: #f8f0e8;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 40%, #f8f0e8 100%);
+            color: #1d1d1f;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at center, rgba(0, 113, 227, 0.12) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hover-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .hover-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #0071e3, #40a0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(to right, var(--apple-blue), var(--apple-blue-light));
+            width: 0%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .tracking-tight-custom {
+            letter-spacing: -0.04em;
+        }
+
+        code { font-family: 'SF Mono', 'Fira Code', monospace; }
+        
+        .section-badge {
+            font-size: 0.875rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 99px;
+            background: rgba(0, 113, 227, 0.1);
+            color: var(--apple-blue);
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="progress" class="progress-bar"></div>
+
+    <nav class="fixed top-0 w-full z-50 glass px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-[#0071e3] rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-layer-group text-white text-xs"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight">MapReduce Select</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+                <a href="#intro" class="hover:text-[#0071e3] transition-colors">Intro</a>
+                <a href="#workflow" class="hover:text-[#0071e3] transition-colors">Workflow</a>
+                <a href="#example" class="hover:text-[#0071e3] transition-colors">Example</a>
+                <a href="#optimizations" class="hover:text-[#0071e3] transition-colors">Optimizations</a>
+            </div>
+            <a href="#hero" class="bg-[#0071e3] text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition-all">Explore</a>
+        </div>
+    </nav>
+
+    <header id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="hero-gradient absolute inset-0"></div>
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <span class="inline-block text-[#0071e3] font-semibold tracking-widest uppercase mb-4 text-sm reveal">Big Data Architectures</span>
+            <h1 class="text-6xl md:text-8xl font-bold tracking-tight-custom leading-tight mb-8 reveal">
+                Computing <span class="text-gradient">Selections</span><br>using MapReduce
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-500 mb-10 max-w-2xl mx-auto font-light reveal">
+                Efficiently filtering massive datasets with the power of distributed computing and functional programming paradigms.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+                <a href="#intro" class="bg-[#1d1d1f] text-white px-8 py-4 rounded-2xl text-lg font-medium hover:bg-black transition-all shadow-xl">Start Exploring</a>
+                <a href="#example" class="bg-white text-[#1d1d1f] border border-gray-200 px-8 py-4 rounded-2xl text-lg font-medium hover:bg-gray-50 transition-all shadow-sm">View Live Example</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 space-y-32 pb-32">
+
+        <section id="intro" class="reveal section-container">
+            <div class="section-badge">01</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-8">Introduction to Selection</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-lg text-gray-600 leading-relaxed">
+                    <p>Selection is a fundamental relational algebra operation, denoted as $\sigma_{C}(R)$, which filters a relation $R$ based on a specific condition $C$. In the world of Big Data, where datasets span petabytes, traditional single-node databases struggle to perform these filters efficiently.</p>
+                    <p>By leveraging <span class="text-blue-600 font-semibold">MapReduce</span>, we can parallelize this process, scanning millions of rows simultaneously across a distributed cluster to extract only the data that meets our criteria.</p>
+                </div>
+                <div class="glass p-8 rounded-[2rem]">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="p-3 bg-blue-100 rounded-xl text-blue-600"><i class="fa-solid fa-filter text-xl"></i></div>
+                        <h4 class="font-bold">Core Concept</h4>
+                    </div>
+                    <p class="italic text-gray-500 text-lg">"Selection is essentially a horizontal filter—retaining rows that satisfy a predicate while discarding those that don't."</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">02</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-12">What is MapReduce?</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-10 rounded-[3rem] hover-card">
+                    <div class="text-4xl text-blue-500 mb-6"><i class="fa-solid fa-map"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">The Map Phase</h3>
+                    <p class="text-gray-600 leading-relaxed">The Master node takes the input, partitions it into smaller sub-problems, and distributes them to worker nodes. A worker node may do this again in turn, leading to a multi-level tree structure.</p>
+                </div>
+                <div class="glass p-10 rounded-[3rem] hover-card">
+                    <div class="text-4xl text-blue-500 mb-6"><i class="fa-solid fa-compress"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">The Reduce Phase</h3>
+                    <p class="text-gray-600 leading-relaxed">The Master node then collects the answers to all the sub-problems and combines them in some way to form the output – the answer to the problem it was originally trying to solve.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">03</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-8">Implementing Selection</h2>
+            <div class="bg-white/50 border border-white/60 p-10 rounded-[3rem] shadow-sm">
+                <p class="text-2xl text-gray-700 leading-relaxed">
+                    MapReduce handles Selection with extreme elegance. Because each record in a dataset can be evaluated <span class="text-blue-600 font-semibold">independently</span> of others, the operation is "embarrassingly parallel." 
+                </p>
+                <div class="mt-10 h-1 w-24 bg-gradient-to-right from-blue-600 to-blue-400 rounded-full"></div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">04</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-8">The Map Phase</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass p-8 rounded-3xl">
+                    <span class="text-4xl font-bold text-blue-200">01</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2">Scan</h4>
+                    <p class="text-gray-500">The Mapper reads a chunk of the input dataset, typically row by row or record by record.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl border-blue-100">
+                    <span class="text-4xl font-bold text-blue-400">02</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2">Evaluate</h4>
+                    <p class="text-gray-500">For each record, the user-defined selection condition $C$ is applied (e.g., Is Age > 25?).</p>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <span class="text-4xl font-bold text-blue-200">03</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2">Emit</h4>
+                    <p class="text-gray-500">If the condition is met, the Mapper emits the record as a Key-Value pair. Otherwise, it emits nothing.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">05</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-8">The Reduce Phase</h2>
+            <div class="glass p-12 rounded-[3rem] bg-gradient-to-br from-white to-blue-50/30">
+                <div class="flex items-start space-x-8">
+                    <div class="hidden lg:block">
+                        <i class="fa-solid fa-circle-info text-6xl text-blue-300"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">The Identity Reducer</h3>
+                        <p class="text-xl text-gray-600 leading-relaxed mb-6">
+                            In a simple Selection operation, the <span class="font-bold">Reduce phase is often redundant</span>. Since the Map phase has already filtered the data, the Reducer simply acts as an "Identity" function, collecting the filtered pairs and writing them to the output file.
+                        </p>
+                        <p class="text-gray-500">Often, developers configure the job to have <span class="font-mono bg-blue-50 px-2 py-1 rounded">zero reducers</span> for maximum performance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="example" class="reveal section-container">
+            <div class="section-badge">06</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-12 text-center">Step-by-Step Example</h2>
+            <div class="space-y-8">
+                <div class="glass p-8 rounded-3xl">
+                    <h4 class="font-bold text-blue-600 mb-4 uppercase tracking-widest text-xs">Dataset: Employees.csv</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center font-mono text-sm">
+                        <div class="bg-gray-100 p-3 rounded-lg">ID, Name, Dept, Salary</div>
+                        <div class="bg-white border p-3 rounded-lg">101, Alice, Eng, 90k</div>
+                        <div class="bg-white border p-3 rounded-lg">102, Bob, Sales, 60k</div>
+                        <div class="bg-white border p-3 rounded-lg">103, Charlie, Eng, 95k</div>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-8 border-l-4 border-blue-500 bg-white/50 rounded-r-3xl">
+                        <h4 class="font-bold mb-2">The Query</h4>
+                        <p class="text-2xl italic font-light">"Select employees from Engineering Dept"</p>
+                        <p class="mt-2 text-sm text-gray-400">$\sigma_{Dept='Eng'}(Employees)$</p>
+                    </div>
+                    <div class="p-8 border-l-4 border-green-500 bg-white/50 rounded-r-3xl">
+                        <h4 class="font-bold mb-2">The Output</h4>
+                        <ul class="font-mono text-sm space-y-1">
+                            <li>(101, {Alice, Eng, 90k})</li>
+                            <li>(103, {Charlie, Eng, 95k})</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">07</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-8">Pseudocode</h2>
+            <div class="glass p-1 rounded-[2.5rem] overflow-hidden">
+                <div class="bg-[#1d1d1f] p-10 rounded-[2.2rem] text-blue-300 font-mono text-lg overflow-x-auto">
+<pre>
+<span class="text-purple-400">class</span> <span class="text-yellow-400">SelectionMapper</span>:
+    <span class="text-gray-500">// key: offset, value: csv_line</span>
+    <span class="text-purple-400">method</span> <span class="text-green-400">map</span>(key, value):
+        fields = value.split(<span class="text-green-200">","</span>)
+        <span class="text-purple-400">if</span> (fields[<span class="text-orange-400">2</span>] == <span class="text-green-200">"Eng"</span>):
+            <span class="text-blue-400">emit</span>(fields[<span class="text-orange-400">0</span>], value)
+
+<span class="text-purple-400">class</span> <span class="text-yellow-400">SelectionReducer</span>:
+    <span class="text-gray-500">// Simple Identity Pass-through</span>
+    <span class="text-purple-400">method</span> <span class="text-green-400">reduce</span>(key, values):
+        <span class="text-purple-400">for</span> each val <span class="text-purple-400">in</span> values:
+            <span class="text-blue-400">emit</span>(key, val)
+</pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container text-center">
+            <div class="section-badge">08</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-16">The Data Flow</h2>
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0 relative">
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-200 -z-10"></div>
+                
+                <div class="w-40 h-40 glass rounded-full flex flex-col items-center justify-center border-2 border-blue-100 z-10">
+                    <i class="fa-solid fa-database text-2xl text-blue-500 mb-2"></i>
+                    <span class="font-bold text-sm">INPUT</span>
+                </div>
+                <div class="w-40 h-40 glass rounded-full flex flex-col items-center justify-center border-2 border-blue-300 z-10 scale-110 shadow-xl">
+                    <i class="fa-solid fa-gear text-2xl text-blue-500 mb-2 fa-spin"></i>
+                    <span class="font-bold text-sm">MAP & FILTER</span>
+                </div>
+                <div class="w-40 h-40 glass rounded-full flex flex-col items-center justify-center border-2 border-blue-100 z-10">
+                    <i class="fa-solid fa-shuffle text-2xl text-blue-500 mb-2"></i>
+                    <span class="font-bold text-sm">SHUFFLE</span>
+                </div>
+                <div class="w-40 h-40 glass rounded-full flex flex-col items-center justify-center border-2 border-blue-500 z-10">
+                    <i class="fa-solid fa-file-export text-2xl text-blue-500 mb-2"></i>
+                    <span class="font-bold text-sm">OUTPUT</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="optimizations" class="reveal section-container rounded-[4rem] bg-[#1d1d1f] text-white p-12 md:p-24 overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-blue-600 rounded-full blur-[160px] opacity-20"></div>
+            <div class="section-badge bg-blue-500/20 text-blue-400">09</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-12">Optimizations & Use Cases</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 relative z-10">
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="text-xl font-bold text-blue-400 mb-2">Map-Only Jobs</h4>
+                        <p class="text-gray-400">Since selection doesn't require aggregation, setting reducers to 0 skips the expensive shuffle phase entirely, making it lightning fast.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-blue-400 mb-2">Complex Predicates</h4>
+                        <p class="text-gray-400">Mappers can handle regex, multiple logic gates (AND/OR), and even external lookups for filtering conditions.</p>
+                    </div>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10">
+                    <h4 class="text-xl font-bold mb-4">Real-World Applications</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><i class="fa-solid fa-check text-blue-500 mr-2"></i> Log analysis: Extracting "ERROR" entries</li>
+                        <li><i class="fa-solid fa-check text-blue-500 mr-2"></i> E-commerce: Filtering users by region</li>
+                        <li><i class="fa-solid fa-check text-blue-500 mr-2"></i> Security: Detecting IP blacklist matches</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">10</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-12">Pros & Cons</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-10 rounded-[3rem] border-green-100">
+                    <h3 class="text-2xl font-bold mb-6 text-green-600"><i class="fa-solid fa-thumbs-up mr-3"></i>Advantages</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li>• Scalability: Process petabytes by adding nodes.</li>
+                        <li>• Fault Tolerance: Automatic retry of failed map tasks.</li>
+                        <li>• Data Locality: Maps data where it physically resides.</li>
+                    </ul>
+                </div>
+                <div class="glass p-10 rounded-[3rem] border-red-100">
+                    <h3 class="text-2xl font-bold mb-6 text-red-600"><i class="fa-solid fa-triangle-exclamation mr-3"></i>Limitations</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li>• Startup Overhead: High latency for small datasets.</li>
+                        <li>• No Real-time: Batch-oriented processing model.</li>
+                        <li>• Write Intensive: Constant disk I/O between stages.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container text-center py-20">
+            <div class="section-badge">11</div>
+            <h2 class="text-6xl font-bold tracking-tight-custom mb-8">Powering the <span class="text-gradient">Data Era</span></h2>
+            <p class="text-2xl text-gray-500 max-w-3xl mx-auto font-light leading-relaxed">
+                MapReduce turns Selection from a simple filter into a massive distributed engine. By decomposing tasks into localized operations, it remains the backbone of modern distributed systems like Hadoop and Spark.
+            </p>
+            <div class="mt-16">
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-blue-600 font-semibold hover:underline">
+                    Back to Top <i class="fa-solid fa-arrow-up ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="glass py-12 text-center text-gray-400 text-sm">
+        <p>© 2026 Big Data Systems Presentation • Designed with Precision</p>
+    </footer>
+
+    <script>
+        // Progress bar scroll logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress").style.width = scrolled + "%";
+            
+            // Reveal animation trigger
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add("active");
+                }
+            });
+        };
+
+        // Initial trigger for hero
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals[0].classList.add("active"); // Trigger Hero text immediately
+            setTimeout(() => reveals[1].classList.add("active"), 200);
+            setTimeout(() => reveals[2].classList.add("active"), 400);
+            setTimeout(() => reveals[3].classList.add("active"), 600);
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MapReduce Selection | Premium Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --apple-blue: #0071e3;
+            --apple-blue-light: #40a0ff;
+            --bg-cream: #f8fafc;
+            --bg-peach: #f8f0e8;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 40%, #f8f0e8 100%);
+            color: #1d1d1f;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at center, rgba(0, 113, 227, 0.12) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hover-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .hover-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #0071e3, #40a0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(to right, var(--apple-blue), var(--apple-blue-light));
+            width: 0%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .tracking-tight-custom {
+            letter-spacing: -0.04em;
+        }
+
+        code { font-family: 'SF Mono', 'Fira Code', monospace; }
+        
+        .section-badge {
+            font-size: 0.875rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 99px;
+            background: rgba(0, 113, 227, 0.1);
+            color: var(--apple-blue);
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="progress" class="progress-bar"></div>
+
+    <nav class="fixed top-0 w-full z-50 glass px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-[#0071e3] rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-layer-group text-white text-xs"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight">MapReduce Select</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
+                <a href="#intro" class="hover:text-[#0071e3] transition-colors">Intro</a>
+                <a href="#workflow" class="hover:text-[#0071e3] transition-colors">Workflow</a>
+                <a href="#example" class="hover:text-[#0071e3] transition-colors">Example</a>
+                <a href="#optimizations" class="hover:text-[#0071e3] transition-colors">Optimizations</a>
+            </div>
+            <a href="#hero" class="bg-[#0071e3] text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition-all">Explore</a>
+        </div>
+    </nav>
+
+    <header id="hero" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="hero-gradient absolute inset-0"></div>
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <span class="inline-block text-[#0071e3] font-semibold tracking-widest uppercase mb-4 text-sm reveal">Big Data Architectures</span>
+            <h1 class="text-6xl md:text-8xl font-bold tracking-tight-custom leading-tight mb-8 reveal">
+                Computing <span class="text-gradient">Selections</span><br>using MapReduce
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-500 mb-10 max-w-2xl mx-auto font-light reveal">
+                Efficiently filtering massive datasets with the power of distributed computing and functional programming paradigms.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+                <a href="#intro" class="bg-[#1d1d1f] text-white px-8 py-4 rounded-2xl text-lg font-medium hover:bg-black transition-all shadow-xl">Start Exploring</a>
+                <a href="#example" class="bg-white text-[#1d1d1f] border border-gray-200 px-8 py-4 rounded-2xl text-lg font-medium hover:bg-gray-50 transition-all shadow-sm">View Live Example</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 space-y-32 pb-32">
+
+        <section id="intro" class="reveal section-container">
+            <div class="section-badge">01</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-8">Introduction to Selection</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-lg text-gray-600 leading-relaxed">
+                    <p>Selection is a fundamental relational algebra operation, denoted as $\sigma_{C}(R)$, which filters a relation $R$ based on a specific condition $C$. In the world of Big Data, where datasets span petabytes, traditional single-node databases struggle to perform these filters efficiently.</p>
+                    <p>By leveraging <span class="text-blue-600 font-semibold">MapReduce</span>, we can parallelize this process, scanning millions of rows simultaneously across a distributed cluster to extract only the data that meets our criteria.</p>
+                </div>
+                <div class="glass p-8 rounded-[2rem]">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="p-3 bg-blue-100 rounded-xl text-blue-600"><i class="fa-solid fa-filter text-xl"></i></div>
+                        <h4 class="font-bold">Core Concept</h4>
+                    </div>
+                    <p class="italic text-gray-500 text-lg">"Selection is essentially a horizontal filter—retaining rows that satisfy a predicate while discarding those that don't."</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">02</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-12">What is MapReduce?</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-10 rounded-[3rem] hover-card">
+                    <div class="text-4xl text-blue-500 mb-6"><i class="fa-solid fa-map"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">The Map Phase</h3>
+                    <p class="text-gray-600 leading-relaxed">The Master node takes the input, partitions it into smaller sub-problems, and distributes them to worker nodes. A worker node may do this again in turn, leading to a multi-level tree structure.</p>
+                </div>
+                <div class="glass p-10 rounded-[3rem] hover-card">
+                    <div class="text-4xl text-blue-500 mb-6"><i class="fa-solid fa-compress"></i></div>
+                    <h3 class="text-2xl font-bold mb-4">The Reduce Phase</h3>
+                    <p class="text-gray-600 leading-relaxed">The Master node then collects the answers to all the sub-problems and combines them in some way to form the output – the answer to the problem it was originally trying to solve.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">03</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-8">Implementing Selection</h2>
+            <div class="bg-white/50 border border-white/60 p-10 rounded-[3rem] shadow-sm">
+                <p class="text-2xl text-gray-700 leading-relaxed">
+                    MapReduce handles Selection with extreme elegance. Because each record in a dataset can be evaluated <span class="text-blue-600 font-semibold">independently</span> of others, the operation is "embarrassingly parallel." 
+                </p>
+                <div class="mt-10 h-1 w-24 bg-gradient-to-right from-blue-600 to-blue-400 rounded-full"></div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">04</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-8">The Map Phase</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass p-8 rounded-3xl">
+                    <span class="text-4xl font-bold text-blue-200">01</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2">Scan</h4>
+                    <p class="text-gray-500">The Mapper reads a chunk of the input dataset, typically row by row or record by record.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl border-blue-100">
+                    <span class="text-4xl font-bold text-blue-400">02</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2">Evaluate</h4>
+                    <p class="text-gray-500">For each record, the user-defined selection condition $C$ is applied (e.g., Is Age > 25?).</p>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <span class="text-4xl font-bold text-blue-200">03</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2">Emit</h4>
+                    <p class="text-gray-500">If the condition is met, the Mapper emits the record as a Key-Value pair. Otherwise, it emits nothing.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">05</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-8">The Reduce Phase</h2>
+            <div class="glass p-12 rounded-[3rem] bg-gradient-to-br from-white to-blue-50/30">
+                <div class="flex items-start space-x-8">
+                    <div class="hidden lg:block">
+                        <i class="fa-solid fa-circle-info text-6xl text-blue-300"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">The Identity Reducer</h3>
+                        <p class="text-xl text-gray-600 leading-relaxed mb-6">
+                            In a simple Selection operation, the <span class="font-bold">Reduce phase is often redundant</span>. Since the Map phase has already filtered the data, the Reducer simply acts as an "Identity" function, collecting the filtered pairs and writing them to the output file.
+                        </p>
+                        <p class="text-gray-500">Often, developers configure the job to have <span class="font-mono bg-blue-50 px-2 py-1 rounded">zero reducers</span> for maximum performance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="example" class="reveal section-container">
+            <div class="section-badge">06</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-12 text-center">Step-by-Step Example</h2>
+            <div class="space-y-8">
+                <div class="glass p-8 rounded-3xl">
+                    <h4 class="font-bold text-blue-600 mb-4 uppercase tracking-widest text-xs">Dataset: Employees.csv</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center font-mono text-sm">
+                        <div class="bg-gray-100 p-3 rounded-lg">ID, Name, Dept, Salary</div>
+                        <div class="bg-white border p-3 rounded-lg">101, Alice, Eng, 90k</div>
+                        <div class="bg-white border p-3 rounded-lg">102, Bob, Sales, 60k</div>
+                        <div class="bg-white border p-3 rounded-lg">103, Charlie, Eng, 95k</div>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="p-8 border-l-4 border-blue-500 bg-white/50 rounded-r-3xl">
+                        <h4 class="font-bold mb-2">The Query</h4>
+                        <p class="text-2xl italic font-light">"Select employees from Engineering Dept"</p>
+                        <p class="mt-2 text-sm text-gray-400">$\sigma_{Dept='Eng'}(Employees)$</p>
+                    </div>
+                    <div class="p-8 border-l-4 border-green-500 bg-white/50 rounded-r-3xl">
+                        <h4 class="font-bold mb-2">The Output</h4>
+                        <ul class="font-mono text-sm space-y-1">
+                            <li>(101, {Alice, Eng, 90k})</li>
+                            <li>(103, {Charlie, Eng, 95k})</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">07</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-8">Pseudocode</h2>
+            <div class="glass p-1 rounded-[2.5rem] overflow-hidden">
+                <div class="bg-[#1d1d1f] p-10 rounded-[2.2rem] text-blue-300 font-mono text-lg overflow-x-auto">
+<pre>
+<span class="text-purple-400">class</span> <span class="text-yellow-400">SelectionMapper</span>:
+    <span class="text-gray-500">// key: offset, value: csv_line</span>
+    <span class="text-purple-400">method</span> <span class="text-green-400">map</span>(key, value):
+        fields = value.split(<span class="text-green-200">","</span>)
+        <span class="text-purple-400">if</span> (fields[<span class="text-orange-400">2</span>] == <span class="text-green-200">"Eng"</span>):
+            <span class="text-blue-400">emit</span>(fields[<span class="text-orange-400">0</span>], value)
+
+<span class="text-purple-400">class</span> <span class="text-yellow-400">SelectionReducer</span>:
+    <span class="text-gray-500">// Simple Identity Pass-through</span>
+    <span class="text-purple-400">method</span> <span class="text-green-400">reduce</span>(key, values):
+        <span class="text-purple-400">for</span> each val <span class="text-purple-400">in</span> values:
+            <span class="text-blue-400">emit</span>(key, val)
+</pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container text-center">
+            <div class="section-badge">08</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-16">The Data Flow</h2>
+            <div class="flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0 relative">
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-200 -z-10"></div>
+                
+                <div class="w-40 h-40 glass rounded-full flex flex-col items-center justify-center border-2 border-blue-100 z-10">
+                    <i class="fa-solid fa-database text-2xl text-blue-500 mb-2"></i>
+                    <span class="font-bold text-sm">INPUT</span>
+                </div>
+                <div class="w-40 h-40 glass rounded-full flex flex-col items-center justify-center border-2 border-blue-300 z-10 scale-110 shadow-xl">
+                    <i class="fa-solid fa-gear text-2xl text-blue-500 mb-2 fa-spin"></i>
+                    <span class="font-bold text-sm">MAP & FILTER</span>
+                </div>
+                <div class="w-40 h-40 glass rounded-full flex flex-col items-center justify-center border-2 border-blue-100 z-10">
+                    <i class="fa-solid fa-shuffle text-2xl text-blue-500 mb-2"></i>
+                    <span class="font-bold text-sm">SHUFFLE</span>
+                </div>
+                <div class="w-40 h-40 glass rounded-full flex flex-col items-center justify-center border-2 border-blue-500 z-10">
+                    <i class="fa-solid fa-file-export text-2xl text-blue-500 mb-2"></i>
+                    <span class="font-bold text-sm">OUTPUT</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="optimizations" class="reveal section-container rounded-[4rem] bg-[#1d1d1f] text-white p-12 md:p-24 overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-96 h-96 bg-blue-600 rounded-full blur-[160px] opacity-20"></div>
+            <div class="section-badge bg-blue-500/20 text-blue-400">09</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-12">Optimizations & Use Cases</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 relative z-10">
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="text-xl font-bold text-blue-400 mb-2">Map-Only Jobs</h4>
+                        <p class="text-gray-400">Since selection doesn't require aggregation, setting reducers to 0 skips the expensive shuffle phase entirely, making it lightning fast.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-blue-400 mb-2">Complex Predicates</h4>
+                        <p class="text-gray-400">Mappers can handle regex, multiple logic gates (AND/OR), and even external lookups for filtering conditions.</p>
+                    </div>
+                </div>
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10">
+                    <h4 class="text-xl font-bold mb-4">Real-World Applications</h4>
+                    <ul class="space-y-4 text-gray-400">
+                        <li><i class="fa-solid fa-check text-blue-500 mr-2"></i> Log analysis: Extracting "ERROR" entries</li>
+                        <li><i class="fa-solid fa-check text-blue-500 mr-2"></i> E-commerce: Filtering users by region</li>
+                        <li><i class="fa-solid fa-check text-blue-500 mr-2"></i> Security: Detecting IP blacklist matches</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container">
+            <div class="section-badge">10</div>
+            <h2 class="text-5xl font-bold tracking-tight-custom mb-12">Pros & Cons</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-10 rounded-[3rem] border-green-100">
+                    <h3 class="text-2xl font-bold mb-6 text-green-600"><i class="fa-solid fa-thumbs-up mr-3"></i>Advantages</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li>• Scalability: Process petabytes by adding nodes.</li>
+                        <li>• Fault Tolerance: Automatic retry of failed map tasks.</li>
+                        <li>• Data Locality: Maps data where it physically resides.</li>
+                    </ul>
+                </div>
+                <div class="glass p-10 rounded-[3rem] border-red-100">
+                    <h3 class="text-2xl font-bold mb-6 text-red-600"><i class="fa-solid fa-triangle-exclamation mr-3"></i>Limitations</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li>• Startup Overhead: High latency for small datasets.</li>
+                        <li>• No Real-time: Batch-oriented processing model.</li>
+                        <li>• Write Intensive: Constant disk I/O between stages.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="reveal section-container text-center py-20">
+            <div class="section-badge">11</div>
+            <h2 class="text-6xl font-bold tracking-tight-custom mb-8">Powering the <span class="text-gradient">Data Era</span></h2>
+            <p class="text-2xl text-gray-500 max-w-3xl mx-auto font-light leading-relaxed">
+                MapReduce turns Selection from a simple filter into a massive distributed engine. By decomposing tasks into localized operations, it remains the backbone of modern distributed systems like Hadoop and Spark.
+            </p>
+            <div class="mt-16">
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-blue-600 font-semibold hover:underline">
+                    Back to Top <i class="fa-solid fa-arrow-up ml-2"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="glass py-12 text-center text-gray-400 text-sm">
+        <p>© 2026 Big Data Systems Presentation • Designed with Precision</p>
+    </footer>
+
+    <script>
+        // Progress bar scroll logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress").style.width = scrolled + "%";
+            
+            // Reveal animation trigger
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add("active");
+                }
+            });
+        };
+
+        // Initial trigger for hero
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals[0].classList.add("active"); // Trigger Hero text immediately
+            setTimeout(() => reveals[1].classList.add("active"), 200);
+            setTimeout(() => reveals[2].classList.add("active"), 400);
+            setTimeout(() => reveals[3].classList.add("active"), 600);
+        });
+    </script>
+</body>
+</html>
